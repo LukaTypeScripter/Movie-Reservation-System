@@ -19,6 +19,7 @@ GET {{host}}/health
 ### Sign up
 POST {{host}}/api/auth/sign-up/email
 Content-Type: application/json
+Origin: {{host}}
 
 {
   "name": "Test User",
@@ -29,6 +30,7 @@ Content-Type: application/json
 ### Sign in
 POST {{host}}/api/auth/sign-in/email
 Content-Type: application/json
+Origin: {{host}}
 
 {
   "email": "test@example.com",
@@ -41,9 +43,10 @@ GET {{host}}/api/auth/get-session
 ### Who am I (our protected route — 401 when not signed in)
 GET {{host}}/me
 
-### Sign out
+### Sign out (Origin required — CSRF protection on cookie-bearing POSTs)
 POST {{host}}/api/auth/sign-out
 Content-Type: application/json
+Origin: {{host}}
 
 {}
 

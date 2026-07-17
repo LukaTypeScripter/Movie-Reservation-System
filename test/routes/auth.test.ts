@@ -66,7 +66,7 @@ test('sign in works and sign out invalidates the session', async (t) => {
     method: 'POST',
     url: '/api/auth/sign-out',
     payload: {},
-    headers: { cookie }
+    headers: { cookie, origin: 'http://localhost:3000' }
   })
   assert.strictEqual(signout.statusCode, 200)
 
