@@ -7,6 +7,9 @@ GET {{host}}/
 ### Example
 GET {{host}}/example
 
+### Health check
+GET {{host}}/health
+
 
 ##############################################################
 # Syntax examples — these routes don't exist yet (will 404).
