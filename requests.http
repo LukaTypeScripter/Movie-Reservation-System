@@ -10,6 +10,43 @@ GET {{host}}/example
 ### Health check
 GET {{host}}/health
 
+##############################################################
+# Auth (Better Auth) — cookies are stored automatically
+# by the WebStorm HTTP client, so after sign-up or sign-in
+# the requests below just work.
+##############################################################
+
+### Sign up
+POST {{host}}/api/auth/sign-up/email
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "super-secret-password"
+}
+
+### Sign in
+POST {{host}}/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "super-secret-password"
+}
+
+### Current session (Better Auth built-in)
+GET {{host}}/api/auth/get-session
+
+### Who am I (our protected route — 401 when not signed in)
+GET {{host}}/me
+
+### Sign out
+POST {{host}}/api/auth/sign-out
+Content-Type: application/json
+
+{}
+
 
 ##############################################################
 # Syntax examples — these routes don't exist yet (will 404).
