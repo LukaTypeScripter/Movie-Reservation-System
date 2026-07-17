@@ -1,0 +1,92 @@
+# Run `npm run dev` first, then click the ▶ icon next to a request.
+# Select the "dev" environment in the dropdown at the top of this panel.
+
+### Root
+GET {{host}}/
+
+### Example
+GET {{host}}/example
+
+
+##############################################################
+# Syntax examples — these routes don't exist yet (will 404).
+# Copy the patterns when you add real endpoints.
+##############################################################
+
+### POST with a JSON body
+# Headers go right under the request line, one per line.
+# A blank line separates headers from the body.
+POST {{host}}/reservations
+Content-Type: application/json
+
+{
+  "movieId": 42,
+  "showtimeId": 7,
+  "seats": ["A1", "A2"]
+}
+
+### Custom headers + auth header
+GET {{host}}/reservations
+Authorization: Bearer {{token}}
+Accept: application/json
+X-Request-Id: test-123
+
+### Query parameters — inline...
+GET {{host}}/movies?genre=horror&page=1&limit=20
+
+### ...or spread over lines for readability (WebStorm supports this)
+GET {{host}}/movies
+    ?genre=horror
+    &page=1
+    &limit=20
+
+### Path parameter (just write the value in the URL)
+GET {{host}}/movies/42
+
+### PUT with body
+PUT {{host}}/movies/42
+Content-Type: application/json
+
+{
+  "title": "Alien",
+  "durationMinutes": 117
+}
+
+### DELETE (no body needed)
+DELETE {{host}}/reservations/15
+
+### Form-urlencoded body (like an HTML form)
+POST {{host}}/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+email=test@test.com&password=secret
+
+### Capture a value from the response into a variable
+# After running this, {{token}} works in the auth request above.
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "password": "secret"
+}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Body from a file (path relative to this .http file)
+POST {{host}}/movies/import
+Content-Type: application/json
+
+< ./fixtures/movies.json
+
+### Assertions — fail the run if the response is wrong
+GET {{host}}/
+
+> {%
+    client.test("returns 200", function() {
+        client.assert(response.status === 200, "expected 200, got " + response.status);
+    });
+    client.test("root is true", function() {
+        client.assert(response.body.root === true, "body.root should be true");
+    });
+%}
