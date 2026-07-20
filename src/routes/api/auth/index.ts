@@ -23,13 +23,12 @@ const authRoutes: FastifyPluginAsync = async (fastify, opts): Promise<void> => {
           reply.header(key, value)
         }
       })
-      // set-cookie must be forwarded as separate headers, not comma-joined
       const cookies = response.headers.getSetCookie()
       if (cookies.length > 0) {
         reply.header('set-cookie', cookies)
       }
 
-      return await reply.send(response.body ? await response.text() : null)
+      return reply.send(response.body ? await response.text() : null)
     }
   })
 }

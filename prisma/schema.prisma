@@ -14,6 +14,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  ADMIN
+  USER
+}
+
 model User {
   id            String    @id
   name          String
@@ -22,7 +27,7 @@ model User {
   image         String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
-  role          String?
+  role          Role @default(USER)
   banned        Boolean?  @default(false)
   banReason     String?
   banExpires    DateTime?
@@ -80,4 +85,29 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Movie {
+  id          String   @id @default(uuid())
+  title       String @db.VarChar(255)
+  description String? @db.VarChar(255)
+  durationMin Int
+  genreId     String
+  genre       Genre    @relation(fields: [genreId], references: [id])
+  releaseDate DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([genreId])
+  @@map("movie")
+}
+
+model Genre {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  movies    Movie[]
+
+  @@map("genre")
 }

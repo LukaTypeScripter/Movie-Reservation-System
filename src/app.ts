@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import AutoLoad, { AutoloadPluginOptions } from '@fastify/autoload'
 import { FastifyPluginAsync, FastifyServerOptions } from 'fastify'
+import {AppError} from "./lib/errors";
 
 export interface AppOptions extends FastifyServerOptions, Partial<AutoloadPluginOptions> {
 
@@ -16,6 +17,12 @@ const app: FastifyPluginAsync<AppOptions> = async (
   // Place here your custom code!
 
   // Do not touch the following lines
+
+  fastify.setErrorHandler((error: Error, request, reply) => {
+    const status = (error as AppError).statusCode ?? 500
+    if (status >= 500) request.log.error(error)
+    reply.status(status).send({ error: error.message })
+  })
 
   // This loads all plugins defined in plugins
   // those should be support plugins that are reused
