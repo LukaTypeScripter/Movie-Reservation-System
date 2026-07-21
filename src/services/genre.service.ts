@@ -51,6 +51,8 @@ export class GenreService {
       throw new AppError("Genre not found", 404);
     }
 
+    // TODO: check if movie has genre we deleting, if so throw error
+
     return this.prisma.genre.delete({
       where: {
         id: id,
