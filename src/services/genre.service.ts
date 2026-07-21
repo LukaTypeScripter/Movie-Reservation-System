@@ -1,5 +1,5 @@
 import { PrismaClient } from "../generated/prisma/client";
-import { CreateGenreBody } from "../schemas/genre.schema";
+import { CreateGenreBody, UpdateGenreBody } from "../schemas/genre.schema";
 import { AppError } from "../lib/errors";
 
 export class GenreService {
@@ -18,6 +18,43 @@ export class GenreService {
 
     return this.prisma.genre.create({
       data: genre,
+    });
+  }
+
+  async updateGenre(id: string, genre: UpdateGenreBody) {
+    const existingGenre = await this.prisma.genre.findFirst({
+      where: {
+        id: id,
+      },
+    });
+
+    if (!existingGenre) {
+      throw new AppError("Genre not found", 404);
+    }
+
+    return this.prisma.genre.update({
+      where: {
+        id: id,
+      },
+      data: genre,
+    });
+  }
+
+  async deleteGenre(id: string) {
+    const existingGenre = this.prisma.genre.findFirst({
+      where: {
+        id: id,
+      },
+    });
+
+    if (!existingGenre) {
+      throw new AppError("Genre not found", 404);
+    }
+
+    return this.prisma.genre.delete({
+      where: {
+        id: id,
+      },
     });
   }
 }
