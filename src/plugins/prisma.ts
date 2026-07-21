@@ -8,10 +8,13 @@ declare module "fastify" {
   }
 }
 
-export default fp(async (fastify) => {
-  fastify.decorate("prisma", prisma);
+export default fp(
+  async (fastify) => {
+    fastify.decorate("prisma", prisma);
 
-  fastify.addHook("onClose", async () => {
-    await prisma.$disconnect();
-  });
-});
+    fastify.addHook("onClose", async () => {
+      await prisma.$disconnect();
+    });
+  },
+  { name: "prisma" },
+);

@@ -2,7 +2,7 @@ import { join } from "node:path";
 import AutoLoad, { AutoloadPluginOptions } from "@fastify/autoload";
 import { FastifyPluginAsync, FastifyServerOptions } from "fastify";
 import { AppError } from "./lib/errors";
-import { PaginationParams } from "./schemas";
+import { PaginationQuerySchema } from "./schemas";
 
 export interface AppOptions extends FastifyServerOptions, Partial<AutoloadPluginOptions> {}
 // Pass --options via CLI arguments in command to enable these options.
@@ -23,7 +23,7 @@ const app: FastifyPluginAsync<AppOptions> = async (fastify, opts): Promise<void>
   // those should be support plugins that are reused
   // through your application
   // eslint-disable-next-line no-void
-  fastify.addSchema(PaginationParams);
+  fastify.addSchema(PaginationQuerySchema);
 
   void fastify.register(AutoLoad, {
     dir: join(__dirname, "plugins"),
