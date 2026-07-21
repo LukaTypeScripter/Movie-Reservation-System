@@ -1,13 +1,13 @@
-import { type FastifyPluginAsync } from 'fastify'
+import { type FastifyPluginAsync } from "fastify";
 
 const health: FastifyPluginAsync = async (fastify, opts): Promise<void> => {
-  fastify.get('/', async function (request, reply) {
+  fastify.get("/", async function (request, reply) {
     return {
-      status: 'ok',
+      status: "ok",
       uptime: process.uptime(),
-      timestamp: new Date().toISOString()
-    }
-  })
-}
+      timestamp: new Date().toISOString(),
+    };
+  });
+};
 
-export default health
+export default health;

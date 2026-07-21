@@ -1,12 +1,11 @@
-import { type FastifyPluginAsync } from 'fastify'
+import { type FastifyPluginAsync } from "fastify";
 
 const genresRoute: FastifyPluginAsync = async (fastify, opts): Promise<void> => {
-    const genreService = fastify.genresService
+  const genreService = fastify.genresService;
 
+  genreService.createGenre({ name: "test" });
 
-    genreService.createGenre({name: 'test'})
-
-    fastify.get('/', async function (request, reply) {})
-}
+  fastify.get("/", async function (request, reply) {});
+};
 
 export default genresRoute;
