@@ -3,11 +3,9 @@ import {GenreService, MovieService} from "../services";
 
 
 export default fp(async (fastify, opts) => {
-        fastify.decorate('moviesService', new MovieService(fastify.prisma)),
-            fastify.decorate('genresService', new GenreService(fastify.prisma))
+        fastify.decorate('moviesService', new MovieService(fastify.prisma)),fastify.decorate('genresService', new GenreService(fastify.prisma))
     }, {
         name: 'services',
         dependencies: ['prisma']
     }
-
     )

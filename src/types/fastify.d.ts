@@ -1,4 +1,4 @@
-import { MovieService } from '../services/movies.service'
+import { MovieService,GenreService } from '../services'
 
 declare module 'fastify' {
     export interface FastifyInstance {
