@@ -5,6 +5,13 @@ import { AppError } from "../lib/errors";
 export class GenreService {
   constructor(private readonly prisma: PrismaClient) {}
 
+
+
+  async getGenres() {
+    return this.prisma.genre.findMany();
+  }
+
+
   async createGenre(genre: CreateGenreBody) {
     const existingGenre = await this.prisma.genre.findFirst({
       where: {

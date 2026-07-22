@@ -5,6 +5,9 @@ import { Type } from "@sinclair/typebox";
 const genresRoute: FastifyPluginAsyncTypebox = async (fastify, opts): Promise<void> => {
   const genreService = fastify.genresService;
 
+
+
+
   fastify.post(
     "/create-genre",
     {
