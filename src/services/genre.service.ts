@@ -1,14 +1,35 @@
-import { PrismaClient } from "../generated/prisma/client";
-import { CreateGenreBody, UpdateGenreBody } from "../schemas/genre.schema";
+import {Prisma, PrismaClient} from "../generated/prisma/client";
+import {CreateGenreBody, GenreQuery, UpdateGenreBody} from "../schemas/genre.schema";
 import { AppError } from "../lib/errors";
+import {Delegate, PaginatedService} from "../lib/paginated-service";
 
-export class GenreService {
-  constructor(private readonly prisma: PrismaClient) {}
+type GenrePayload = Prisma.GenreGetPayload<{}>;
+
+export class GenreService extends PaginatedService<
+    GenrePayload,
+    Prisma.GenreWhereInput,
+    GenreQuery
+> {
+
+  constructor(private readonly prisma: PrismaClient) {
+    super();
+  }
+
+  protected get delegate(): Delegate<GenrePayload, Prisma.GenreWhereInput> {
+    return this.prisma.genre as unknown as Delegate<GenrePayload, Prisma.GenreWhereInput>;
+  }
+
+  protected buildWhere(filters: GenreQuery): Prisma.GenreWhereInput {
+    return {
+      ...(filters.search && {
+        name: { contains: filters.search, mode: "insensitive" },
+      })
+    }
+  }
 
 
-
-  async getGenres() {
-    return this.prisma.genre.findMany();
+  async getGenres(query: GenreQuery) {
+    return this.paginate(query);
   }
 
 
