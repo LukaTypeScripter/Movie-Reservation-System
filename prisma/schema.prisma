@@ -19,6 +19,12 @@ enum Role {
   USER
 }
 
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
 model User {
   id            String    @id
   name          String
@@ -27,12 +33,13 @@ model User {
   image         String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
-  role          Role @default(USER)
+  role          Role      @default(USER)
   banned        Boolean?  @default(false)
   banReason     String?
   banExpires    DateTime?
   sessions      Session[]
   accounts      Account[]
+  bookings      Booking[]
 
   @@unique([email])
   @@map("user")
@@ -88,15 +95,16 @@ model Verification {
 }
 
 model Movie {
-  id          String   @id @default(uuid())
-  title       String @db.VarChar(255)
-  description String? @db.VarChar(255)
+  id          String      @id @default(uuid())
+  title       String      @db.VarChar(255)
+  description String?     @db.VarChar(255)
   durationMin Int
   genreId     String
-  genre       Genre    @relation(fields: [genreId], references: [id])
+  genre       Genre       @relation(fields: [genreId], references: [id])
   releaseDate DateTime
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  screenings  Screening[]
 
   @@index([genreId])
   @@map("movie")
@@ -110,4 +118,65 @@ model Genre {
   movies    Movie[]
 
   @@map("genre")
+}
+
+model Room {
+  id         String      @id @default(uuid())
+  name       String
+  seats      Seat[]
+  screenings Screening[]
+
+  @@map("room")
+}
+
+model Seat {
+  id           String        @id @default(uuid())
+  roomId       String
+  Room         Room          @relation(fields: [roomId], references: [id])
+  row          Int
+  number       Int
+  bookingSeats BookingSeat[]
+
+  @@unique([roomId, row, number])
+  @@map("seat")
+}
+
+model Screening {
+  id       String    @id @default(uuid())
+  movieId  String
+  movie    Movie     @relation(fields: [movieId], references: [id])
+  roomId   String
+  room     Room      @relation(fields: [roomId], references: [id])
+  startsAt DateTime
+  bookings Booking[]
+
+  @@index([movieId])
+  @@index([roomId, startsAt])
+  @@map("screening")
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+  screeningId String
+  screening   Screening     @relation(fields: [screeningId], references: [id])
+  status      BookingStatus @default(CONFIRMED)
+  createdAt   DateTime      @default(now())
+  seats       BookingSeat[]
+
+  @@index([userId])
+  @@map("booking")
+}
+
+model BookingSeat {
+  id          String  @id @default(uuid())
+  bookingId   String
+  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seatId      String
+  seat        Seat    @relation(fields: [seatId], references: [id])
+  screeningId String
+
+  @@unique([screeningId, seatId])
+  @@map("booking_seat")
 }
