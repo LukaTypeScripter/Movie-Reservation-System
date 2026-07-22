@@ -41,7 +41,7 @@ export class GenreService {
   }
 
   async deleteGenre(id: string) {
-    const existingGenre = this.prisma.genre.findFirst({
+    const existingGenre = await this.prisma.genre.findFirst({
       where: {
         id: id,
       },
@@ -51,7 +51,15 @@ export class GenreService {
       throw new AppError("Genre not found", 404);
     }
 
-    // TODO: check if movie has genre we deleting, if so throw error
+    const existingMovie =  await this.prisma.movie.findFirst({
+      where: {
+        genreId: id,
+      },
+    })
+
+    if (existingMovie) {
+      throw new AppError("Cannot delete genre with associated movies", 400);
+    }
 
     return this.prisma.genre.delete({
       where: {
