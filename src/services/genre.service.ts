@@ -1,16 +1,15 @@
-import {Prisma, PrismaClient} from "../generated/prisma/client";
-import {CreateGenreBody, GenreQuery, UpdateGenreBody} from "../schemas/genre.schema";
+import { Prisma, PrismaClient } from "../generated/prisma/client";
+import { CreateGenreBody, GenreQuery, UpdateGenreBody } from "../schemas/genre.schema";
 import { AppError } from "../lib/errors";
-import {Delegate, PaginatedService} from "../lib/paginated-service";
+import { Delegate, PaginatedService } from "../lib/paginated-service";
 
 type GenrePayload = Prisma.GenreGetPayload<{}>;
 
 export class GenreService extends PaginatedService<
-    GenrePayload,
-    Prisma.GenreWhereInput,
-    GenreQuery
+  GenrePayload,
+  Prisma.GenreWhereInput,
+  GenreQuery
 > {
-
   constructor(private readonly prisma: PrismaClient) {
     super();
   }
@@ -23,15 +22,13 @@ export class GenreService extends PaginatedService<
     return {
       ...(filters.search && {
         name: { contains: filters.search, mode: "insensitive" },
-      })
-    }
+      }),
+    };
   }
-
 
   async getGenres(query: GenreQuery) {
     return this.paginate(query);
   }
-
 
   async createGenre(genre: CreateGenreBody) {
     const existingGenre = await this.prisma.genre.findFirst({
@@ -79,11 +76,11 @@ export class GenreService extends PaginatedService<
       throw new AppError("Genre not found", 404);
     }
 
-    const existingMovie =  await this.prisma.movie.findFirst({
+    const existingMovie = await this.prisma.movie.findFirst({
       where: {
         genreId: id,
       },
-    })
+    });
 
     if (existingMovie) {
       throw new AppError("Cannot delete genre with associated movies", 400);

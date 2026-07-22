@@ -1,5 +1,5 @@
 import { Type, Static } from "@sinclair/typebox";
-import {DateTime, PaginationQuerySchema} from "./common.schema";
+import { DateTime, PaginationQuerySchema } from "./common.schema";
 import { GenreSchema } from "./genre.schema";
 
 export const CreateMovieSchema = Type.Object({

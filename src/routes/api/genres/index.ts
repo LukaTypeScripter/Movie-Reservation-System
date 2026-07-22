@@ -1,10 +1,14 @@
-import {CreateGenreSchema, GenreQuerySchema, GenreSchema, UpdateGenreSchema} from "../../../schemas";
+import {
+  CreateGenreSchema,
+  GenreQuerySchema,
+  GenreSchema,
+  UpdateGenreSchema,
+} from "../../../schemas";
 import { FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 import { Type } from "@sinclair/typebox";
 
 const genresRoute: FastifyPluginAsyncTypebox = async (fastify, opts): Promise<void> => {
   const genreService = fastify.genresService;
-
 
   fastify.get(
     "/genres",
@@ -15,7 +19,7 @@ const genresRoute: FastifyPluginAsyncTypebox = async (fastify, opts): Promise<vo
     },
     async function (request, reply) {
       return genreService.getGenres(request.query);
-    }
+    },
   );
 
   fastify.post(

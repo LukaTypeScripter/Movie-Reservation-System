@@ -7,7 +7,6 @@ export interface PageResult<TItem> {
   items: TItem[];
 }
 
-
 export interface Delegate<TItem, TWhere> {
   findMany(args: {
     where?: TWhere;

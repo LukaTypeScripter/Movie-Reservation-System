@@ -1,5 +1,5 @@
 import { Type, Static } from "@sinclair/typebox";
-import {PaginationQuerySchema} from "./common.schema";
+import { PaginationQuerySchema } from "./common.schema";
 
 const DateTime = Type.Unsafe<Date>({ type: "string", format: "date-time" });
 

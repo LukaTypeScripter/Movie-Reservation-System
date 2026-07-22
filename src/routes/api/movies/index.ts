@@ -1,11 +1,11 @@
 import { FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 import {
-    CreateMovieSchema,
-    MovieSchema,
-    MovieQuerySchema,
-    paginationResponse,
-    UpdateMovieSchema,
-    UuidParams,
+  CreateMovieSchema,
+  MovieSchema,
+  MovieQuerySchema,
+  paginationResponse,
+  UpdateMovieSchema,
+  UuidParams,
 } from "../../../schemas";
 
 const moviesRoute: FastifyPluginAsyncTypebox = async (fastify, opts): Promise<void> => {
