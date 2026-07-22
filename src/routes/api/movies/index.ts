@@ -1,12 +1,12 @@
 import { FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 import {
-  CreateMovieSchema,
-  MovieListSchema,
-  MovieSchema,
-  PaginationQuerySchemaRef,
-  UpdateMovieSchema,
+    CreateMovieSchema,
+    MovieSchema,
+    MovieQuerySchema,
+    paginationResponse,
+    UpdateMovieSchema,
+    UuidParams,
 } from "../../../schemas";
-import { UuidParams } from "../../../schemas";
 
 const moviesRoute: FastifyPluginAsyncTypebox = async (fastify, opts): Promise<void> => {
   const movieService = fastify.moviesService;
@@ -15,14 +15,14 @@ const moviesRoute: FastifyPluginAsyncTypebox = async (fastify, opts): Promise<vo
     "/",
     {
       schema: {
-        params: PaginationQuerySchemaRef,
+        querystring: MovieQuerySchema,
         response: {
-          200: MovieListSchema,
+          200: paginationResponse(MovieSchema),
         },
       },
     },
     async function (request, reply) {
-      return movieService.getMovies();
+      return movieService.getMovies(request.query);
     },
   );
 

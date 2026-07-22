@@ -1,5 +1,5 @@
 import { Type, Static } from "@sinclair/typebox";
-import { DateTime } from "./common.schema";
+import {DateTime, PaginationQuerySchema} from "./common.schema";
 import { GenreSchema } from "./genre.schema";
 
 export const CreateMovieSchema = Type.Object({
@@ -24,7 +24,14 @@ export const MovieSchema = Type.Object({
   genre: GenreSchema,
 });
 
-export const MovieListSchema = Type.Array(MovieSchema);
+export const MovieFilterSchema = Type.Object({
+  genreId: Type.Optional(Type.String({ format: "uuid" })),
+  search: Type.Optional(Type.String({ maxLength: 255 })),
+});
+
+export const MovieQuerySchema = Type.Composite([PaginationQuerySchema, MovieFilterSchema]);
+
+export type MovieQuery = Static<typeof MovieQuerySchema>;
 
 export type Movie = Static<typeof MovieSchema>;
 

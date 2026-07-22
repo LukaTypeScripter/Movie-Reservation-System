@@ -1,15 +1,42 @@
-import { PrismaClient } from "../generated/prisma/client";
-import { CreateMovieBody, UpdateMovieBody } from "../schemas/movie.schema";
+import { Prisma, PrismaClient } from "../generated/prisma/client";
+import { CreateMovieBody, MovieQuery, UpdateMovieBody } from "../schemas";
 import { AppError } from "../lib/errors";
+import { Delegate, PaginatedService } from "../lib/paginated-service";
 
-export class MovieService {
-  constructor(private readonly prisma: PrismaClient) {}
+type MovieWithGenre = Prisma.MovieGetPayload<{ include: { genre: true } }>;
 
-  async getMovies() {
-    return this.prisma.movie.findMany({
-      include: { genre: true },
-      orderBy: { releaseDate: "desc" },
-    });
+export class MovieService extends PaginatedService<
+  MovieWithGenre,
+  Prisma.MovieWhereInput,
+  MovieQuery
+> {
+  constructor(private readonly prisma: PrismaClient) {
+    super();
+  }
+
+  protected get delegate(): Delegate<MovieWithGenre, Prisma.MovieWhereInput> {
+    return this.prisma.movie as unknown as Delegate<MovieWithGenre, Prisma.MovieWhereInput>;
+  }
+
+  protected include() {
+    return { genre: true };
+  }
+
+  protected orderBy() {
+    return { releaseDate: "desc" as const };
+  }
+
+  protected buildWhere(filters: MovieQuery): Prisma.MovieWhereInput {
+    return {
+      ...(filters.genreId && { genreId: filters.genreId }),
+      ...(filters.search && {
+        title: { contains: filters.search, mode: "insensitive" },
+      }),
+    };
+  }
+
+  async getMovies(query: MovieQuery) {
+    return this.paginate(query);
   }
 
   async getMovieById(id: string) {

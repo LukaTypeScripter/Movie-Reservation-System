@@ -25,3 +25,5 @@ export const paginationResponse = <Type extends TSchema>(item: Type) =>
 export const PaginationQuerySchemaRef = Type.Unsafe<Static<typeof PaginationQuerySchema>>(
   Type.Ref("PaginationQuery"),
 );
+
+export type PaginationQuery = Static<typeof PaginationQuerySchema>;
